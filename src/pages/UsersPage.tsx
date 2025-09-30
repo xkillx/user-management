@@ -64,7 +64,7 @@ export default function UsersPage() {
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
       <Stack spacing={3}>
-        <Typography variant="h4" component="h1" gutterBottom>
+        <Typography id="users" variant="h4" component="h1" gutterBottom>
           Users
         </Typography>
 
@@ -84,7 +84,7 @@ export default function UsersPage() {
               }}
             />
           </Box>
-          <Box sx={{ flex: 1, display: 'flex', alignItems: 'stretch' }}>
+          <Box id="add-user" sx={{ flex: 1, display: 'flex', alignItems: 'stretch' }}>
             <UserForm onAdd={handleAdd} isSubmitting={isCreating} />
           </Box>
         </Stack>
@@ -117,6 +117,15 @@ export default function UsersPage() {
             isLoading={isPending}
           />
         </Box>
+
+        <Box id="settings" sx={{ pt: 6 }}>
+          <Typography variant="h6" component="h2" gutterBottom>
+            Settings
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Coming soon.
+          </Typography>
+        </Box>
       </Stack>
 
       <Snackbar
@@ -132,3 +141,4 @@ export default function UsersPage() {
     </Container>
   )
 }
+
