@@ -1,73 +1,78 @@
-# React + TypeScript + Vite
+# Frontend Assignment - User Management UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a **Frontend Assignment** for the Fullstack Developer position, created by **Azhar Khalid**.
 
-Currently, two official plugins are available:
+The application is built with modern frontend technologies to demonstrate skills in building a **data-driven UI** with search, pagination, CRUD operations, form handling, and API integration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📸 Screenshot
+![User Management UI](./user-management.png)
 
-## React Compiler
+---
+## 🚀 Tech Stack
+- **React + Vite**
+- **TypeScript**
+- **React Query** for data fetching & caching  
+- **Axios** for HTTP requests  
+- **MUI (Material UI)** for UI components and styling  
+- **React Hook Form** for form handling  
+- **Zod** for form validation  
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
+- Display users in a **paginated, searchable table**  
+- **Client-side search filter** by name  
+- **CRUD functionality**:
+  - Create user (modal form with validation)  
+  - Update user (prefilled modal form)  
+  - Delete user (with confirmation dialog)  
+- **Optimistic updates** for smooth UX  
+- **Toast notifications** for success & error states  
+- **Error + Loading states** with React Query  
+- **API integration** with JSONPlaceholder  
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠 Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 1. Prerequisites
+Make sure you have installed:
+- Node.js (>= 18 recommended)  
+- npm (comes with Node.js)  
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. Installation
+Clone the repository and install dependencies:
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 3. Development Mode
+Run the application in development mode with hot reload:
+```bash
+npm run dev
 ```
+The app will be available at **http://localhost:5173**  
+
+### 4. Production Build
+Build the project for production:
+```bash
+npm run build
+```
+
+### 5. Preview Production Build
+Start a local server to preview the production build:
+```bash
+npm run preview
+```
+The app will be available at **http://localhost:4173**  
+
+---
+
+## 📌 Notes
+The API used in this project is **JSONPlaceholder**, a fake online REST API.  
+- **Create, Update, Delete** requests return dummy responses and will not persist permanently.  
+
+---
+
+## 👨‍💻 Author
+Azhar Khalid 
+
+Frontend Assignment - User Management UI  
