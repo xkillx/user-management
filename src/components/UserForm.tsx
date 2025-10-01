@@ -1,5 +1,8 @@
 import React from 'react'
-import { Box, Button, TextField, CircularProgress, Stack } from '@mui/material'
+import { Box, Button, TextField, CircularProgress, Stack, InputAdornment } from '@mui/material'
+import PersonOutlineIcon from '@mui/icons-material/PersonOutline'
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
+import RestartAltIcon from '@mui/icons-material/RestartAlt'
 
 export interface UserFormProps {
   onAdd: (payload: { name: string; email: string }) => Promise<void> | void
@@ -12,6 +15,7 @@ export default function UserForm({ onAdd, isSubmitting = false }: UserFormProps)
   const [errors, setErrors] = React.useState<{ name?: string; email?: string }>({})
   const [localSubmitting, setLocalSubmitting] = React.useState(false)
   const nameRef = React.useRef<HTMLInputElement>(null)
+  const isDirty = name.trim().length > 0 || email.trim().length > 0
 
   const validate = () => {
     const next: typeof errors = {}
@@ -40,10 +44,19 @@ export default function UserForm({ onAdd, isSubmitting = false }: UserFormProps)
 
   return (
     <Box component="form" onSubmit={handleSubmit} noValidate aria-label="Add user form">
-      <Stack spacing={2} alignItems="stretch">
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: '1fr 1fr auto' },
+          gap: 1.5,
+          alignItems: 'stretch',
+        }}
+      >
         <TextField
           inputRef={nameRef}
+          size="small"
           label="Name"
+          placeholder="e.g., Jane Doe"
           id="name"
           name="name"
           value={name}
@@ -54,10 +67,20 @@ export default function UserForm({ onAdd, isSubmitting = false }: UserFormProps)
           autoFocus
           error={Boolean(errors.name)}
           helperText={errors.name}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <PersonOutlineIcon fontSize="small" />
+              </InputAdornment>
+            ),
+          }}
           inputProps={{ 'aria-required': true, 'aria-invalid': Boolean(errors.name) }}
         />
+
         <TextField
+          size="small"
           label="Email"
+          placeholder="e.g., jane@example.com"
           id="email"
           name="email"
           type="email"
@@ -68,9 +91,33 @@ export default function UserForm({ onAdd, isSubmitting = false }: UserFormProps)
           autoComplete="email"
           error={Boolean(errors.email)}
           helperText={errors.email}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <EmailOutlinedIcon fontSize="small" />
+              </InputAdornment>
+            ),
+          }}
           inputProps={{ 'aria-required': true, 'aria-invalid': Boolean(errors.email) }}
         />
-        <Stack direction="row" justifyContent="flex-end">
+
+        <Stack direction="row" spacing={1} justifyContent={{ xs: 'flex-start', md: 'flex-end' }} sx={{ height: '100%' }}>
+          <Button
+            type="button"
+            variant="text"
+            color="inherit"
+            startIcon={<RestartAltIcon />}
+            onClick={() => {
+              setName('')
+              setEmail('')
+              setErrors({})
+              nameRef.current?.focus()
+            }}
+            disabled={!isDirty || disabled}
+            aria-label="Reset form"
+          >
+            Reset
+          </Button>
           <Button
             type="submit"
             variant="contained"
@@ -88,7 +135,7 @@ export default function UserForm({ onAdd, isSubmitting = false }: UserFormProps)
             )}
           </Button>
         </Stack>
-      </Stack>
+      </Box>
     </Box>
   )
 }

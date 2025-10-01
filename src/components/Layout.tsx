@@ -19,7 +19,6 @@ import MenuIcon from '@mui/icons-material/Menu'
 import DashboardIcon from '@mui/icons-material/Dashboard'
 import PeopleIcon from '@mui/icons-material/People'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
-import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined'
 
 const drawerWidth = 240
@@ -38,7 +37,6 @@ const navItems: Array<
   { id: 'dashboard', label: 'Dashboard', icon: <DashboardIcon />, onClick: () => scrollToId('users') },
   { id: 'users', label: 'Users', icon: <PeopleIcon />, onClick: () => scrollToId('users') },
   { id: 'add-user', label: 'Add User', icon: <AddCircleOutlineIcon />, onClick: () => scrollToId('add-user') },
-  { id: 'settings', label: 'Settings', icon: <SettingsOutlinedIcon />, onClick: () => scrollToId('settings') },
   { id: 'help', label: 'Help', icon: <HelpOutlineOutlinedIcon />, href: 'https://mui.com/material-ui/getting-started/' },
 ]
 
